@@ -6,7 +6,7 @@
     const W = 1000, H = 500;          // playing surface
     const RAIL = 40;                  // wooden rail drawn around it
     const CW = W + RAIL * 2, CH = H + RAIL * 2;
-    const R = 13;                     // ball radius (big enough for the project icons)
+    const R = 16;                     // ball radius (big enough to read the project icons)
     const POCKETS = [
         { x: 0, y: 0, r: 28 }, { x: W / 2, y: -6, r: 24 }, { x: W, y: 0, r: 28 },
         { x: 0, y: H, r: 28 }, { x: W / 2, y: H + 6, r: 24 }, { x: W, y: H, r: 28 },
@@ -27,7 +27,7 @@
     // each ball is a project: colour + icon instead of a number
     const BALL_DEFS = [
         { n: 1, c: '#E0A955', t: 'solid' },  { n: 2, c: '#e2553f', t: 'solid' },
-        { n: 3, c: '#2f6fd6', t: 'solid' },  { n: 4, c: '#7a4cc2', t: 'solid' },
+        { n: 3, c: '#c8643a', t: 'solid' },  { n: 4, c: '#7a4cc2', t: 'solid' },
         { n: 5, c: '#1f9a5a', t: 'solid' },  { n: 6, c: '#f5862e', t: 'solid' },
         { n: 7, c: '#9b3324', t: 'solid' },  { n: 8, c: '#161616', t: 'eight' },
         { n: 9, c: '#f4c430', t: 'stripe' }, { n: 10, c: '#2f6fd6', t: 'stripe' },
@@ -37,7 +37,7 @@
     ];
     // every ball is named after something I've made
     const PROJECTS = {
-        1: 'Lyrenne', 2: 'Hanko', 3: 'BeQuiet', 4: 'MDickie FaceMod', 5: 'Weekend Warriors 60fps patch',
+        1: 'Lyrenne', 2: 'Hanko', 3: "Andy's CarThing OS", 4: 'MDickie FaceMod', 5: 'Weekend Warriors 60fps patch',
         6: 'NX Recomp Hub', 7: 'Madeira', 8: 'Commercial software', 9: 'Triiibe internship',
         10: 'EPQ dissertation', 11: 'Battery scholarship', 12: 'Lyrenne for iPad',
         13: 'Lyrenne for Steam Deck', 14: 'Simple-Watermark', 15: 'This portfolio',
@@ -354,9 +354,8 @@
 
     // ---------- Rendering: soft and simple ----------
     const COL = {
-        rail: '#865230',
-        cushion: '#176350', felt: '#1f7a63', pocket: '#16110d',
-        ink: 'rgba(14,10,8,.18)', ivory: '#f6f1e4', gold: '#D9895A', mint: '#6ee7a0', seal: '#e2553f',
+        rail: '#141110', cushion: '#0f2b2f', felt: '#18454b', pocket: '#050404',
+        ink: 'rgba(8,6,5,.35)', ivory: '#f6f1e4', gold: '#D9895A', mint: '#6ee7a0', seal: '#e2553f',
     };
     let fps = 60, fpsFrames = 0, fpsT = performance.now();
 
@@ -382,49 +381,72 @@
     function softShadow(blur, oy) { ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = blur * scale * dpr; ctx.shadowOffsetY = oy * scale * dpr; }
     function noShadow() { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
 
-    function drawTable(t) {
-        // rail: smooth warm wood with a soft top light
-        const wood = ctx.createLinearGradient(0, -RAIL, 0, H + RAIL);
-        wood.addColorStop(0, '#8a5532'); wood.addColorStop(1, '#5f3720');
-        rr(-RAIL, -RAIL, CW, CH, 34); ctx.fillStyle = wood; ctx.fill();
-        rr(-RAIL + 1.5, -RAIL + 1.5, CW - 3, CH - 3, 33); ctx.strokeStyle = 'rgba(255,220,180,.16)'; ctx.lineWidth = 1.5; ctx.stroke();
-
-        // sights
-        ctx.fillStyle = 'rgba(255,230,190,.55)';
-        for (const fx of [0.125, 0.375, 0.625, 0.875]) {
-            for (const y of [-RAIL / 2, H + RAIL / 2]) { ctx.beginPath(); ctx.arc(W * fx, y, 2.6, 0, Math.PI * 2); ctx.fill(); }
+    // a fine cloth grain, made once and tiled over the felt
+    let clothPattern = null;
+    function cloth() {
+        if (clothPattern) return clothPattern;
+        const c = document.createElement('canvas'); c.width = c.height = 96;
+        const g = c.getContext('2d');
+        const img = g.createImageData(96, 96);
+        for (let i = 0; i < img.data.length; i += 4) {
+            const v = Math.random() * 255;
+            img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 9;
         }
+        g.putImageData(img, 0, 0);
+        clothPattern = ctx.createPattern(c, 'repeat');
+        return clothPattern;
+    }
 
-        // cushion + felt
-        rr(-11, -11, W + 22, H + 22, 14); ctx.fillStyle = COL.cushion; ctx.fill();
-        const felt = ctx.createRadialGradient(W / 2, H * 0.45, 30, W / 2, H / 2, W * 0.6);
-        felt.addColorStop(0, '#24886e'); felt.addColorStop(1, '#1a6b57');
+    function drawTable(t) {
+        // rail: black lacquer, lit from the top like smoked glass, with a copper pinstripe
+        const lac = ctx.createLinearGradient(0, -RAIL, 0, H + RAIL);
+        lac.addColorStop(0, '#24201d'); lac.addColorStop(0.5, '#131110'); lac.addColorStop(1, '#0b0a09');
+        rr(-RAIL, -RAIL, CW, CH, 34); ctx.fillStyle = lac; ctx.fill();
+        const sheen = ctx.createLinearGradient(-RAIL, -RAIL, W * 0.6, H * 0.6);
+        sheen.addColorStop(0, 'rgba(255,255,255,.07)'); sheen.addColorStop(0.4, 'rgba(255,255,255,0)');
+        ctx.fillStyle = sheen; ctx.fill();
+        rr(-RAIL + 1, -RAIL + 1, CW - 2, CH - 2, 33); ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1.2; ctx.stroke();
+        rr(-RAIL + 9, -RAIL + 9, CW - 18, CH - 18, 26); ctx.strokeStyle = 'rgba(217,137,90,.32)'; ctx.lineWidth = 1; ctx.stroke();
+
+        // sights: small copper diamonds
+        ctx.fillStyle = COL.gold;
+        const diamond = (x, y) => { ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 3, y); ctx.lineTo(x, y + 4); ctx.lineTo(x - 3, y); ctx.closePath(); ctx.fill(); };
+        for (const fx of [0.125, 0.25, 0.375, 0.625, 0.75, 0.875]) for (const y of [-RAIL / 2, H + RAIL / 2]) diamond(W * fx, y);
+        for (const fy of [0.25, 0.5, 0.75]) for (const x of [-RAIL / 2, W + RAIL / 2]) diamond(x, H * fy);
+
+        // cushion + felt: deep petrol cloth, a pool of light over the middle
+        rr(-11, -11, W + 22, H + 22, 12); ctx.fillStyle = COL.cushion; ctx.fill();
+        const felt = ctx.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H / 2, W * 0.62);
+        felt.addColorStop(0, '#1f5960'); felt.addColorStop(0.55, '#174449'); felt.addColorStop(1, '#0e2c31');
         ctx.fillStyle = felt; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = cloth(); ctx.fillRect(0, 0, W, H);
         // soft inner shadow where felt meets cushion
         ctx.save();
         ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-        ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 16 * scale * dpr;
-        ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 10;
+        ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18 * scale * dpr;
+        ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 10;
         ctx.strokeRect(-5, -5, W + 10, H + 10);
         ctx.restore();
 
-        // head string
+        // head string and spots
         ctx.save();
         ctx.setLineDash([2, 10]); ctx.lineCap = 'round';
-        ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(231,184,146,.16)'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.moveTo(HEAD_SPOT.x, 14); ctx.lineTo(HEAD_SPOT.x, H - 14); ctx.stroke();
         ctx.restore();
-        ctx.fillStyle = 'rgba(255,255,255,.3)';
+        ctx.fillStyle = 'rgba(231,184,146,.3)';
         for (const s of [HEAD_SPOT, FOOT_SPOT]) { ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, Math.PI * 2); ctx.fill(); }
 
-        // pockets
+        // pockets: deep holes with a thin copper rim
         for (const p of POCKETS) {
-            const g = ctx.createRadialGradient(p.x, p.y - 3, 2, p.x, p.y, p.r + 3);
-            g.addColorStop(0, '#000'); g.addColorStop(0.8, '#0e0b09'); g.addColorStop(1, '#2a1a10');
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3, 0, Math.PI * 2);
+            const g = ctx.createRadialGradient(p.x, p.y - 3, 2, p.x, p.y, p.r);
+            g.addColorStop(0, '#000'); g.addColorStop(0.85, '#070605'); g.addColorStop(1, '#1a1411');
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fillStyle = g; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(217,137,90,.55)'; ctx.stroke();
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 2.5, Math.PI * 1.1, Math.PI * 1.65);
+            ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,230,200,.25)'; ctx.stroke();
         }
-
     }
 
     // ---------- Project icons (drawn at the origin, fit in radius s) ----------
@@ -443,13 +465,11 @@
             ctx.beginPath(); ctx.moveTo(s * 0.03, s * 0.42); ctx.lineTo(s * 0.03, -s * 0.7); ctx.quadraticCurveTo(s * 0.45, -s * 0.5, s * 0.5, -s * 0.15); ctx.stroke();
         },
         2: s => glyph('判', s, 1.35, "'Yu Mincho', 'Noto Serif JP', 'MS Mincho', serif", '#c8402f'), // Hanko seal
-        3: s => { // BeQuiet: a rubber duck
-            ctx.fillStyle = '#f2b705';
-            ctx.beginPath(); ctx.ellipse(s * 0.1, s * 0.3, s * 0.62, s * 0.38, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(-s * 0.2, -s * 0.25, s * 0.36, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#ef6c1f';
-            ctx.beginPath(); ctx.ellipse(-s * 0.62, -s * 0.2, s * 0.22, s * 0.12, 0.15, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-s * 0.27, -s * 0.33, s * 0.08, 0, Math.PI * 2); ctx.fill();
+        3: s => { // Andy's CarThing OS: a small screen with its dial
+            pen(s, 0.13);
+            rr(-s * 0.85, -s * 0.42, s * 1.3, s * 0.95, s * 0.16); ctx.stroke();
+            ctx.fillRect(-s * 0.62, -s * 0.2, s * 0.84, s * 0.12); ctx.fillRect(-s * 0.62, s * 0.06, s * 0.55, s * 0.12);
+            ctx.beginPath(); ctx.arc(s * 0.55, -s * 0.5, s * 0.3, 0, Math.PI * 2); ctx.fill();
         },
         4: s => { // FaceMod: a face
             pen(s, 0.14);
@@ -537,6 +557,7 @@
         ctx.fillStyle = (b.cue || b.t === 'stripe') ? COL.ivory : b.c;
         ctx.fill();
         noShadow();
+        ctx.lineWidth = 0.8; ctx.strokeStyle = COL.ink; ctx.stroke();
         ctx.save();
         ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
         if (b.t === 'stripe') { ctx.fillStyle = b.c; ctx.fillRect(x - r, y - r * 0.52, r * 2, r * 1.04); }
