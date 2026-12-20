@@ -278,7 +278,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const lightbox = document.getElementById('lightbox');
         if (lightbox && typeof lightbox.showModal === 'function') {
             const lbImg = lightbox.querySelector('img');
-            const lbCap = lightbox.querySelector('.lightbox-caption');
             document.querySelectorAll('.render-link').forEach(link => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -289,7 +288,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     full.onload = () => { if (lbImg.dataset.want === link.href) lbImg.src = full.src; };
                     lbImg.dataset.want = link.href;
                     full.src = link.href;
-                    lbCap.textContent = link.dataset.caption || '';
                     lightbox.showModal();
                 });
             });

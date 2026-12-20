@@ -259,7 +259,7 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
     border: 1px solid rgba(143, 179, 232, .2);
     margin-bottom: 1.2rem;
 }
-.skill-card h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+.skill-card h3 { font-size: 1.25rem; margin-bottom: 0; }
 .skill-card p { color: var(--muted); font-size: .93rem; }
 
 /* ---------- Now ---------- */
@@ -568,7 +568,6 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
 /* ---------- 3D renders ---------- */
 .series-head { max-width: 62ch; margin-bottom: 2rem; }
 .series-head h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: .5rem; }
-.series-head p { color: var(--muted); }
 .render-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 .render { margin: 0; }
 .render-grid .fade-in:nth-child(2) { transition-delay: .08s; }
@@ -584,8 +583,6 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
 .render-link img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease), filter .7s var(--ease); filter: saturate(.92); }
 .render-link:hover img, .render-link:focus-visible img { transform: scale(1.04); filter: none; }
 .render-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.render figcaption { margin-top: .8rem; font-size: .86rem; color: var(--muted); line-height: 1.5; }
-.render figcaption strong { display: block; font-family: var(--font-display); font-weight: 600; color: var(--heading); font-size: .98rem; margin-bottom: .15rem; }
 
 #lightbox {
     margin: auto; padding: 0; border: 0; background: transparent;
@@ -596,7 +593,6 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
 #lightbox[open] { animation: lbIn .35s var(--ease); }
 @keyframes lbIn { from { opacity: 0; transform: scale(.97); } }
 #lightbox img { width: min(92vw, 86vh); height: auto; aspect-ratio: 1; border-radius: var(--radius-sm); box-shadow: 0 0 0 1px var(--line-strong); background: var(--surface); }
-.lightbox-caption { margin-top: .7rem; text-align: center; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .lightbox-close {
     position: absolute; top: -.6rem; right: -.6rem; width: 2.3rem; height: 2.3rem;
     border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface-2);
