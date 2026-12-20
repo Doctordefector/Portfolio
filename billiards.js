@@ -92,7 +92,7 @@
         }
         shots = 0; moving = false; scratched = false; aim = null;
         tray.innerHTML = '';
-        lastPotted.textContent = 'Each ball is one of my projects. Aim at one to see which.';
+        lastPotted.textContent = '';
         toastEl.classList.remove('show');
         winEl.hidden = true;
         updateHud();

@@ -291,6 +291,9 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
     display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center;
     padding: 2.4rem;
 }
+/* smaller cards: two columns, each card only as tall as its content */
+.work-more { columns: 2; column-gap: 1.25rem; margin-top: 1.25rem; }
+.work-more > .card { display: inline-flex; width: 100%; vertical-align: top; break-inside: avoid; margin-bottom: 1.25rem; }
 .card--flip .card-body { order: 2; }
 .card--flip .card-visual { order: 1; }
 
@@ -747,6 +750,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 1.5rem; }
     .skill-grid { grid-template-columns: 1fr; }
     .skill-grid .skill-card:last-child { grid-column: auto; }
     .work-grid { grid-template-columns: 1fr; }
+    .work-more { columns: 1; }
     .lyr-stage { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: .8rem; }
     .card--lyrenne .player { padding: 1rem; }
     .card--lyrenne .mini-stats { grid-template-columns: 1fr; gap: .35rem; margin-top: .8rem; }
