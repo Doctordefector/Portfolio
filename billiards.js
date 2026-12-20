@@ -356,7 +356,7 @@
     const COL = {
         rail: '#865230',
         cushion: '#176350', felt: '#1f7a63', pocket: '#16110d',
-        ink: 'rgba(14,10,8,.18)', ivory: '#f6f1e4', gold: '#8FB3E8', mint: '#6ee7a0', seal: '#e2553f',
+        ink: 'rgba(14,10,8,.18)', ivory: '#f6f1e4', gold: '#D9895A', mint: '#6ee7a0', seal: '#e2553f',
     };
     let fps = 60, fpsFrames = 0, fpsT = performance.now();
 

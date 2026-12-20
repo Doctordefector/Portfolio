@@ -8,11 +8,11 @@
     <meta property="og:title" content="Andrei Chapliuk | Portfolio">
     <meta property="og:description" content="Student and freelance developer. Lyrenne, Hanko, game patches, full-stack TypeScript.">
     <meta property="og:type" content="website">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='38' fill='%238FB3E8' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0908'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='38' fill='%23D9895A' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&family=Unbounded:wght@700&family=Doto:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -76,8 +76,8 @@
                         <h3>Languages</h3>
                         <p>I speak English at C2 level and Russian natively, and I'm comfortable working with people across language barriers.</p>
                         <div class="chips">
-                            <span class="chip" style="--c:#8FB3E8">English &middot; C2</span>
-                            <span class="chip" style="--c:#8FB3E8">Russian &middot; native</span>
+                            <span class="chip" style="--c:#D9895A">English &middot; C2</span>
+                            <span class="chip" style="--c:#D9895A">Russian &middot; native</span>
                         </div>
                     </div>
                     <div class="skill-card fade-in">
@@ -85,7 +85,7 @@
                         <h3>Education</h3>
                         <p>7 IGCSEs including Maths, Economics, ICT and Global Perspectives. Studying A-Levels in Business, Psychology and Language, plus an EPQ. Apolyt&iacute;rion (Cyprus school-leaving certificate): 17.5/20.</p>
                         <div class="chips">
-                            <span class="chip" style="--c:#8CC7B5">30% Future Innovators Scholarship</span>
+                            <span class="chip" style="--c:#E7B892">30% Future Innovators Scholarship</span>
                         </div>
                     </div>
                 </div>
@@ -111,10 +111,10 @@
                 <div class="work-grid">
 
                     <!-- LYRENNE -->
-                    <article class="card card--feature fade-in">
+                    <article class="card card--feature card--lyrenne fade-in">
                         <div class="card-body">
                             <span class="card-context">Open source &middot; 2026 &middot; GPL-3.0</span>
-                            <h3>Lyrenne</h3>
+                            <h3><img class="lyre-mark" src="img/lyrenne-logo.webp" width="160" height="160" alt="" aria-hidden="true">Lyrenne</h3>
                             <p>A free YouTube Music player for Windows, macOS and Linux, written in Compose Desktop on the JVM. Not a browser wrapper, it has its own VLC playback engine, local database and two-way library sync. Synced lyrics, a 10-band equalizer, offline downloads, Discord Rich Presence and Listen Together rooms.</p>
                             <ul class="sub-list">
                                 <li><strong>Android:</strong> lyrics up front, made for the hardware other players ignore. On dual-screen handhelds it moves to the second screen as a deck, and on Nothing phones the Glyph lights play along with the music.</li>
@@ -131,32 +131,37 @@
                             </div>
                         </div>
                         <div class="card-visual">
-                            <div class="player">
-                                <div class="player-head">
-                                    <span class="player-art" aria-hidden="true"></span>
-                                    <div class="player-meta">
-                                        <span class="player-title">Now playing</span>
-                                        <span class="player-sub">Lyrenne v2.26</span>
+                            <div class="lyr-stage">
+                                <figure class="lyr-phone">
+                                    <img src="img/lyrenne-player.webp" width="540" height="1200" alt="Lyrenne for Android: the player with live lyrics under the cover" loading="lazy" decoding="async">
+                                </figure>
+                                <div class="player">
+                                    <div class="player-head">
+                                        <img class="player-art" src="img/lyrenne-logo.webp" width="160" height="160" alt="" aria-hidden="true">
+                                        <div class="player-meta">
+                                            <span class="player-title">Lyrenne</span>
+                                            <span class="player-sub">v2.26</span>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="equalizer" aria-hidden="true">
-                                    <span class="eq-bar" style="--h:55%;--d:0s;"></span>
-                                    <span class="eq-bar" style="--h:80%;--d:0.15s;"></span>
-                                    <span class="eq-bar" style="--h:65%;--d:0.3s;"></span>
-                                    <span class="eq-bar" style="--h:95%;--d:0.1s;"></span>
-                                    <span class="eq-bar" style="--h:70%;--d:0.25s;"></span>
-                                    <span class="eq-bar" style="--h:85%;--d:0.05s;"></span>
-                                    <span class="eq-bar" style="--h:60%;--d:0.2s;"></span>
-                                    <span class="eq-bar" style="--h:90%;--d:0.35s;"></span>
-                                    <span class="eq-bar" style="--h:50%;--d:0.12s;"></span>
-                                    <span class="eq-bar" style="--h:75%;--d:0.28s;"></span>
-                                    <span class="eq-bar" style="--h:65%;--d:0.18s;"></span>
-                                    <span class="eq-bar" style="--h:45%;--d:0.32s;"></span>
-                                </div>
-                                <div class="mini-stats">
-                                    <span><b>64</b>stars</span>
-                                    <span><b>101</b>releases</span>
-                                    <span><b>5.7k+</b>downloads</span>
+                                    <div class="equalizer" aria-hidden="true">
+                                        <span class="eq-bar" style="--h:55%;--d:0s;"></span>
+                                        <span class="eq-bar" style="--h:80%;--d:0.15s;"></span>
+                                        <span class="eq-bar" style="--h:65%;--d:0.3s;"></span>
+                                        <span class="eq-bar" style="--h:95%;--d:0.1s;"></span>
+                                        <span class="eq-bar" style="--h:70%;--d:0.25s;"></span>
+                                        <span class="eq-bar" style="--h:85%;--d:0.05s;"></span>
+                                        <span class="eq-bar" style="--h:60%;--d:0.2s;"></span>
+                                        <span class="eq-bar" style="--h:90%;--d:0.35s;"></span>
+                                        <span class="eq-bar" style="--h:50%;--d:0.12s;"></span>
+                                        <span class="eq-bar" style="--h:75%;--d:0.28s;"></span>
+                                        <span class="eq-bar" style="--h:65%;--d:0.18s;"></span>
+                                        <span class="eq-bar" style="--h:45%;--d:0.32s;"></span>
+                                    </div>
+                                    <div class="mini-stats">
+                                        <span><b>64</b>stars</span>
+                                        <span><b>101</b>releases</span>
+                                        <span><b>5.7k+</b>downloads</span>
+                                    </div>
                                 </div>
                             </div>
                             <div class="link-row">
@@ -171,11 +176,11 @@
                     </article>
 
                     <!-- HANKO -->
-                    <article class="card card--feature card--flip fade-in">
+                    <article class="card card--feature card--flip card--hanko fade-in">
                         <div class="card-body">
                             <span class="card-context">Student company &middot; Junior Achievement Cyprus &middot; 2026/27</span>
                             <h3>Hanko <span class="jp">判子</span></h3>
-                            <p>A bag charm with a swappable cap and an NFC chip inside. Two people tap phones and swap profile cards instead of social handles. Each meeting adds to a shared history, and socials only unlock when both people agree. There's no app to install and no location tracking.</p>
+                            <p>A bag charm with a swappable cap and an NFC chip inside. Two people tap phones and <mark>swap profile cards</mark> instead of social handles. Each meeting adds to a shared history, and socials only unlock when both people agree. There's no app to install and no location tracking.</p>
                             <p>I built the product: the web app the charm opens, the card designer, the admin and charm-minting tools, and the 3D models for the printed parts.</p>
                             <ul class="sub-list">
                                 <li>Node 22 with zero dependencies (built-in <code>node:sqlite</code>), web push, deployed on Render.</li>
@@ -185,17 +190,14 @@
                             <div class="chips">
                                 <span class="chip" style="--c:#f1e05a">JavaScript</span>
                                 <span class="chip" style="--c:#3572A5">Python</span>
-                                <span class="chip" style="--c:#8CC7B5">NFC</span>
+                                <span class="chip" style="--c:#3DDBA8">NFC</span>
                                 <span class="chip" style="--c:#e87d0d">Blender</span>
                             </div>
                         </div>
                         <div class="card-visual">
-                            <div class="tap-demo" aria-hidden="true">
-                                <div class="tap-phone tap-phone--a"><span class="tap-seal">A</span><span class="tap-line"></span><span class="tap-line short"></span></div>
-                                <div class="tap-ripple"><span></span><span></span><span></span></div>
-                                <div class="tap-phone tap-phone--b"><span class="tap-seal">K</span><span class="tap-line"></span><span class="tap-line short"></span></div>
-                            </div>
-                            <span class="visual-caption">Tap to swap cards</span>
+                            <figure class="hanko-shot">
+                                <img src="img/hanko-packaging.webp" width="1000" height="1000" alt="Hanko charm and its packaging, rendered in Blender" loading="lazy" decoding="async">
+                            </figure>
                         </div>
                     </article>
 
@@ -220,7 +222,7 @@
                             </div>
                             <div class="chips">
                                 <span class="chip" style="--c:#f34b7d">Systems programming</span>
-                                <span class="chip" style="--c:#8FB3E8">Sales and support</span>
+                                <span class="chip" style="--c:#D9895A">Sales and support</span>
                             </div>
                         </div>
                         <div class="card-visual">
@@ -280,7 +282,7 @@
                         <p>A tool that analyses and processes video content from social platforms. I built it during a business development internship, along with a content-branding system and a news portal.</p>
                         <div class="chips">
                             <span class="chip" style="--c:#3572A5">Python</span>
-                            <span class="chip" style="--c:#8FB3E8">Automation</span>
+                            <span class="chip" style="--c:#D9895A">Automation</span>
                         </div>
                         <a href="Letter of Recommendation_Andrey Chapliuk.png" target="_blank" class="doc-thumb">
                             <img src="Letter of Recommendation_Andrey Chapliuk.png" alt="Letter of recommendation from STARTRIBE LTD" loading="lazy">
@@ -300,7 +302,7 @@
                         </div>
                         <div class="chips">
                             <span class="chip" style="--c:#178600">C#</span>
-                            <span class="chip" style="--c:#8FB3E8">NAudio</span>
+                            <span class="chip" style="--c:#D9895A">NAudio</span>
                         </div>
                         <div class="link-row"><a href="https://github.com/Doctordefector/BeQuiet" target="_blank" rel="noopener">Repo &#8599;</a></div>
                     </article>
@@ -456,6 +458,6 @@
         <img src="" alt="">
     </dialog>
 
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=8"></script>
 </body>
 </html>
