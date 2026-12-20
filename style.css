@@ -435,20 +435,14 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
 .card--hanko:hover .hanko-shot { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 0 0 0 2px #11162A, 9px 9px 0 #11162A; }
 .hanko-shot img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Andy's CarThing OS: the device with its deck screen */
+/* Andy's CarThing OS: its real deck screen in a plain bezel */
 .ct-device {
-    position: relative; padding: 14px; border-radius: 22px;
-    background: linear-gradient(160deg, #1c1a19, #0b0a0a 60%);
+    position: relative; padding: 10px; border-radius: 18px;
+    background: #050505;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(255, 255, 255, .06), 0 34px 60px -26px rgba(0, 0, 0, .9);
 }
 .ct-screen { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 800 / 480; background: #000; }
 .ct-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ct-dial {
-    position: absolute; top: -22px; right: 22px; width: 74px; height: 74px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #3a3633, #141211 65%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -6px 12px rgba(0, 0, 0, .6), 0 10px 24px -8px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .05);
-}
-.ct-dial::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 1px solid rgba(217, 137, 90, .35); }
 
 /* Commercial software viz */
 .viz-section { margin-top: 1.4rem; }
