@@ -293,7 +293,6 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
 }
 .card--flip .card-body { order: 2; }
 .card--flip .card-visual { order: 1; }
-.work-grid > .card:nth-last-child(-n+3) { grid-column: span 2; }
 
 .card-context {
     display: block;
@@ -506,23 +505,6 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
     background: linear-gradient(0deg, rgba(11, 12, 14,.95), transparent);
 }
 
-/* BeQuiet duck demo */
-.duck-demo {
-    display: grid; gap: .65rem;
-    margin-top: 1.3rem; padding: 1.1rem 1.2rem;
-    border-radius: var(--radius-sm);
-    background: rgba(0,0,0,.25);
-    border: 1px solid var(--line);
-}
-.duck-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: .8rem; font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
-.duck-row i { display: block; height: 6px; border-radius: 999px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
-.duck-row i::before {
-    content: ""; position: absolute; inset: 0; width: var(--v);
-    border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--peach));
-}
-.duck-row--ducked i::before { animation: duck 4s var(--ease) infinite; background: #7d7067; }
-@keyframes duck { 0%, 20%, 100% { width: 100%; } 40%, 80% { width: 25%; } }
-
 /* Quote cards (dissertation / scholarship) */
 .quote-card {
     margin-top: auto;
@@ -597,10 +579,10 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
 .more-gh-list .more-gh-all:hover { color: #1f1007; background: var(--peach); }
 
 /* ---------- 3D renders ---------- */
-.series-head { max-width: 62ch; margin-bottom: 2rem; }
-.series-head h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: .5rem; }
 .render-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 .render { margin: 0; }
+.render--wide { grid-column: span 2; }
+.render--wide .render-link { aspect-ratio: 16 / 9; }
 .render-grid .fade-in:nth-child(2) { transition-delay: .08s; }
 .render-grid .fade-in:nth-child(3) { transition-delay: .16s; }
 .render-grid .fade-in:nth-child(4) { transition-delay: .24s; }
@@ -617,13 +599,13 @@ section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 2.5rem; }
 
 #lightbox {
     margin: auto; padding: 0; border: 0; background: transparent;
-    max-width: min(92vw, 92vh); max-height: 96vh; overflow: visible;
+    max-width: 92vw; max-height: 96vh; overflow: visible;
     color: var(--text);
 }
 #lightbox::backdrop { background: rgba(6, 7, 9, .92); backdrop-filter: blur(6px); }
 #lightbox[open] { animation: lbIn .35s var(--ease); }
 @keyframes lbIn { from { opacity: 0; transform: scale(.97); } }
-#lightbox img { width: min(92vw, 86vh); height: auto; aspect-ratio: 1; border-radius: var(--radius-sm); box-shadow: 0 0 0 1px var(--line-strong); background: var(--surface); }
+#lightbox img { width: auto; height: auto; max-width: 92vw; max-height: 86vh; border-radius: var(--radius-sm); box-shadow: 0 0 0 1px var(--line-strong); background: var(--surface); }
 .lightbox-close {
     position: absolute; top: -.6rem; right: -.6rem; width: 2.3rem; height: 2.3rem;
     border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface-2);
@@ -743,8 +725,6 @@ footer { border-top: 1px solid var(--line); padding: 2rem 1.5rem; }
     .card--feature { grid-template-columns: 1fr; gap: 2rem; }
     .card--flip .card-body { order: 1; }
     .card--flip .card-visual { order: 2; }
-    .work-grid > .card:nth-last-child(-n+3) { grid-column: span 3; }
-    .work-grid > .card:last-child { grid-column: span 6; }
     .skill-grid { grid-template-columns: 1fr 1fr; }
     .skill-grid .skill-card:last-child { grid-column: span 2; }
     .render-grid { grid-template-columns: 1fr 1fr; }
@@ -763,7 +743,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 1.5rem; }
     .card--lyrenne .mini-stats { grid-template-columns: 1fr; gap: .35rem; margin-top: .8rem; }
     .card--lyrenne .mini-stats span { flex-direction: row; justify-content: space-between; align-items: baseline; padding: .4rem .6rem; }
     .card--lyrenne .equalizer { height: 48px; }
-    .work-grid > .card, .work-grid > .card:nth-last-child(-n+3), .work-grid > .card:last-child { grid-column: auto; }
+    .work-grid > .card { grid-column: auto; }
     .card, .card--feature { padding: 1.5rem; }
     .now-card { padding: 1.5rem; }
     .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
