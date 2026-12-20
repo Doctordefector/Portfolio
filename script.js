@@ -274,6 +274,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { rootMargin: '-45% 0px -50% 0px' });
         spyTargets.forEach(t => spy.observe(t));
 
+        // --- 3D render lightbox ---
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox && typeof lightbox.showModal === 'function') {
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            document.querySelectorAll('.render-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const thumb = link.querySelector('img');
+                    lbImg.src = thumb.currentSrc || thumb.src; // show the cached thumb at once
+                    lbImg.alt = thumb.alt;
+                    const full = new Image();
+                    full.onload = () => { if (lbImg.dataset.want === link.href) lbImg.src = full.src; };
+                    lbImg.dataset.want = link.href;
+                    full.src = link.href;
+                    lbCap.textContent = link.dataset.caption || '';
+                    lightbox.showModal();
+                });
+            });
+            lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+            lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+            lightbox.addEventListener('close', () => { lbImg.dataset.want = ''; });
+        }
+
         // --- Cursor spotlight on cards ---
         document.querySelectorAll('.card, .skill-card').forEach(card => {
             card.addEventListener('pointermove', (e) => {

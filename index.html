@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
                 <a href="#hero">Home</a>
                 <a href="#skills">Skills</a>
                 <a href="#work">Work</a>
+                <a href="#renders">3D</a>
                 <a href="#about-me">About</a>
                 <a href="#contact">Contact</a>
             </nav>
@@ -345,9 +346,46 @@
                 </div>
             </section>
 
+            <!-- 3D -->
+            <section id="renders">
+                <span class="eyebrow">04 &middot; 3D</span>
+                <h2>3D work</h2>
+                <div class="series-head fade-in">
+                    <span class="card-context">Series &middot; 2026 &middot; Blender</span>
+                    <h3>Just cause you fit in doesn't mean you belong</h3>
+                    <p>Four still lifes about the one piece that matches everything around it and still stands out.</p>
+                </div>
+                <div class="render-grid">
+                    <figure class="render fade-in">
+                        <a href="renders/nigiri-inception.webp" class="render-link" data-caption="Inception">
+                            <img src="renders/nigiri-inception-800.webp" width="800" height="800" alt="Salmon nigiri on a slate board, one wearing a paisley bandana, with a phone in the background showing the same scene" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Inception</strong> A row of nigiri on slate, photographed by a phone that holds the same row.</figcaption>
+                    </figure>
+                    <figure class="render fade-in">
+                        <a href="renders/nigiri-mirrorbox.webp" class="render-link" data-caption="Mirror box">
+                            <img src="renders/nigiri-mirrorbox-800.webp" width="800" height="800" alt="Rows of salmon nigiri reflected endlessly in a mirror box, the front piece tied with a paisley bandana" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Mirror box</strong> The same row, repeated into infinity. Only one of them is still wearing the bandana.</figcaption>
+                    </figure>
+                    <figure class="render fade-in">
+                        <a href="renders/pawn-belong.webp" class="render-link" data-caption="Pawn">
+                            <img src="renders/pawn-belong-800.webp" width="800" height="800" alt="Five glossy black chess pawns, the one in front chipped and dripping paint" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Pawn</strong> Five pawns, one shape. One of them is chipped and still dripping paint.</figcaption>
+                    </figure>
+                    <figure class="render fade-in">
+                        <a href="renders/terrarium-alive.webp" class="render-link" data-caption="Terrarium">
+                            <img src="renders/terrarium-alive-800.webp" width="800" height="800" alt="Sealed glass jar with a purple plant growing on moss, with empty jars blurred behind it" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Terrarium</strong> A shelf of sealed jars. Only one of them has anything growing in it.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
             <!-- ABOUT -->
             <section id="about-me" class="fade-in">
-                <span class="eyebrow">04 &middot; About</span>
+                <span class="eyebrow">05 &middot; About</span>
                 <div class="about-layout">
                     <div class="about-text">
                         <h2>About me</h2>
@@ -368,7 +406,7 @@
 
             <!-- CONTACT -->
             <section id="contact" class="fade-in">
-                <span class="eyebrow">05 &middot; Contact</span>
+                <span class="eyebrow">06 &middot; Contact</span>
                 <h2 class="large-heading">Get in touch</h2>
                 <a class="contact-mail" href="mailto:chapliukjr@gmail.com">chapliukjr@gmail.com &#8599;</a>
                 <form id="contact-form" action="https://formspree.io/f/xanbeyky" method="POST">
@@ -414,6 +452,12 @@
         </footer>
     </div>
 
-    <script src="script.js?v=5"></script>
+    <dialog id="lightbox" aria-label="Render viewer">
+        <button class="lightbox-close" aria-label="Close">&times;</button>
+        <img src="" alt="">
+        <p class="lightbox-caption"></p>
+    </dialog>
+
+    <script src="script.js?v=6"></script>
 </body>
 </html>
